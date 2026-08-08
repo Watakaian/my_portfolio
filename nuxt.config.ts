@@ -8,15 +8,15 @@ export default defineNuxtConfig({
   },
   css: ['~/assets/css/main.css'],
   colorMode: {
-    preference: 'dark',
-    fallback: 'dark'
+    preference: 'light',
+    fallback: 'light'
   },
   content: {
     build: {
       markdown: {
         highlight: {
           theme: {
-            default: 'github-dark',
+            default: 'github-light',
             dark: 'github-dark'
           }
         }
