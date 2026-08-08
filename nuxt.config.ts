@@ -1,4 +1,4 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
+// nuxt.config.ts
 export default defineNuxtConfig({
   compatibilityDate: '2026-06-30',
   devtools: { enabled: true },
@@ -27,8 +27,6 @@ export default defineNuxtConfig({
     quality: 82,
     format: ['webp']
   },
-  // Everything is pre-rendered at build time so Cloudflare Pages can serve
-  // it as static assets
   routeRules: {
     '/**': { prerender: true }
   },
@@ -36,7 +34,7 @@ export default defineNuxtConfig({
     compatibilityVersion: 4
   },
   nitro: {
-    preset: 'cloudflare-pages',
+    preset: 'cloudflare-module',
     prerender: {
       routes: ['/'],
       crawlLinks: true,
