@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/*  Design tokens                                                          */
+/*  Palette: deep charcoal-teal ("ink") background, warm ochre accent      */
+/*  ("amber"), muted status-terracote for secondary/online states.     */
+
+@theme static {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Primary accent */
+  --color-amber-50: #fbf4e7;
+  --color-amber-100: #f5e3c2;
+  --color-amber-200: #eccb8d;
+  --color-amber-300: #e3b166;
+  --color-amber-400: #eaa83f;
+  --color-amber-500: #e8a33d;
+  --color-amber-600: #c9822a;
+  --color-amber-700: #a1651f;
+  --color-amber-800: #7a4b18;
+  --color-amber-900: #573512;
+  --color-amber-950: #33200a;
+
+  /* Secondary accent */
+  --color-terracotta-50: #fdf5f0;
+  --color-terracotta-100: #fae8dc;
+  --color-terracotta-200: #f4cdb8;
+  --color-terracotta-300: #ecac8b;
+  --color-terracotta-400: #e2865e;
+  --color-terracotta-500: #da6b3e;
+  --color-terracotta-600: #c95330;
+  --color-terracotta-700: #a84028;
+  --color-terracotta-800: #873525;
+  --color-terracotta-900: #6c2e21;
+  --color-terracotta-950: #3b150e;
+
+  /* Neutral */
+  --color-ink-50: #f4f6f7;
+  --color-ink-100: #e7edf0;
+  --color-ink-200: #c7d2d6;
+  --color-ink-300: #9fadb4;
+  --color-ink-400: #7c8a92;
+  --color-ink-500: #566269;
+  --color-ink-600: #3c464c;
+  --color-ink-700: #2a3339;
+  --color-ink-800: #1a2228;
+  --color-ink-900: #10171a;
+  --color-ink-950: #0a0f11;
+}
+
+/* ---------------------------------------------------------------------- */
+/*  Signature element: status-strip eyebrow labels                        */
+/*  A monospace "// section-name" tag with a live status dot         */
+/* ---------------------------------------------------------------------- */
+.status-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--color-terracotta-400);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-terracotta-400) 20%, transparent);
+}
+
+.status-dot--amber {
+  background: var(--color-amber-400);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-amber-400) 20%, transparent);
+}
+
+/* ---------------------------------------------------------------------- */
+/*  Restrained scroll reveal — applied only to section headers & grids    */
+/* ---------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/*  Single global page transition — fade only, nothing fancier            */
+/* ---------------------------------------------------------------------- */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active,
+  .page-leave-active {
+    transition: none;
+  }
+}
+
+/* Prose (rendered markdown) tweaks */
+.prose :where(a):not(:where([class~="not-prose"] *)) {
+  color: var(--color-amber-400);
+  text-decoration-color: color-mix(in srgb, var(--color-amber-400) 40%, transparent);
+}
